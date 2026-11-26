@@ -1,0 +1,90 @@
+# Terminal
+super + Return
+	kitty
+
+# Lanzador de aplicaciones
+super + d
+	~/.config/polybar/hack/scripts/launcher.sh
+	#rofi -show drun
+
+# Recargar configuración de sxhkd
+super + Escape
+	pkill -USR1 -x sxhkd
+
+# Cerrar o matar ventana
+super + {_,shift + }q
+	bspc node -{c,k}
+
+# Cambiar foco o mover ventana
+super + {_,shift + }{Left,Down,Up,Right}
+	bspc node -{f,s} {west,south,north,east}
+
+# Cambiar o enviar a escritorio 1..6
+super + {_,shift + }{1-6}
+	bspc {desktop -f,node -d} '^{1-6}'
+
+# Salir / reiniciar bspwm
+super + ctrl + shift  + {q,r}
+	bspc {quit,wm -r}
+
+# Alternate between the tiled and monocle layout
+super + m
+	bspc desktop -l next
+
+#============
+# preselect
+#============
+
+# preselect the direction
+super + ctrl + alt + {Left,Down,Up,Right}
+	bspc node -p {west,south,north,east}
+
+# preselect the ratio
+super + ctrl + {1-9}
+	bspc node -o 0.{1-9}
+
+# cancel the preselection for the focused node
+super + ctrl + alt + space
+	bspc node -p cancel
+
+# cancel the preselection for the focused desktop
+super + ctrl + shift + space
+	bspc query -N -d | xargs -I id -n 1 bspc node id -p cancel
+
+#=============
+# move/resize
+#=============
+# move a floating window
+super + shift + {Left,Down,Up,Right}
+	bspc node -v {-20 0,0 20,0 -20,20 0}
+
+# Custom resize
+super + alt + {Left,Down,Up,Right}
+	/home/crapz/.config/bspwm/scripts/bspwm_resize {west,south,north,east}
+
+# Subir volumen (+5%)
+#XF86AudioRaiseVolume
+super + F3
+	pamixer -i 5
+
+# Bajar volumen (-5%)
+#XF86AudioLowerVolume
+super + F2
+        pamixer -d 5
+
+# Silenciar / Activar sonido
+#XF86AudioMute
+super + F4
+        pamixer -t
+
+# Open Firefox
+super + shift + f
+	/usr/bin/firefox
+
+# Open Opera
+super + shift + o
+	/usr/bin/opera
+
+# Open VSC
+ctrl + shift +super + c
+	/usr/bin/code

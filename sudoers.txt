@@ -1,0 +1,2 @@
+# Sudo reboor and poweroff
+crapz   ALL=(ALL) NOPASSWD: /usr/sbin/reboot, /usr/sbin/poweroff
